@@ -84,8 +84,10 @@ module dataController_top(
 	output memoryOverlayOn,
 	input [1:0] insertDisk,
 	input [1:0] img800k,    // mounted file is 819,200 bytes: see floppy.v's port comment
+	input [1:0] diskTags,
 	input drive800k,        // drive mechanism: see floppy.v's port comment
 	input [1:0] mediaSides, // what the medium said at mount: see floppy.v
+	input [1:0] moof,       // the image is a MOOF bitstream: see floppy_moof.v
 	output [1:0] diskEject,
 	output [1:0] diskMotor,
 	output [1:0] diskAct,
@@ -100,10 +102,12 @@ module dataController_top(
 
 	output [21:0] dskWriteAddrInt,
 	output [15:0] dskWriteDataInt,
+	output  [1:0] dskWriteDsInt,
 	output        dskWriteReqInt,
 	input         dskWriteAckInt,
 	output [21:0] dskWriteAddrExt,
 	output [15:0] dskWriteDataExt,
+	output  [1:0] dskWriteDsExt,
 	output        dskWriteReqExt,
 	input         dskWriteAckExt,
 
@@ -524,8 +528,10 @@ module dataController_top(
 		.dataOut(iwmDataOut),
 		.insertDisk(insertDisk),
 		.img800k(img800k),
+		.diskTags(diskTags),
 		.drive800k(drive800k),
 		.mediaSides(mediaSides),
+		.moof(moof),
 		.disk_pwm(disk_pwm),
 		.diskEject(diskEject),
 		.diskMotor(diskMotor),
@@ -540,10 +546,12 @@ module dataController_top(
 		.writeProtect(writeProtect),
 		.dskWriteAddrInt(dskWriteAddrInt),
 		.dskWriteDataInt(dskWriteDataInt),
+		.dskWriteDsInt(dskWriteDsInt),
 		.dskWriteReqInt(dskWriteReqInt),
 		.dskWriteAckInt(dskWriteAckInt),
 		.dskWriteAddrExt(dskWriteAddrExt),
 		.dskWriteDataExt(dskWriteDataExt),
+		.dskWriteDsExt(dskWriteDsExt),
 		.dskWriteReqExt(dskWriteReqExt),
 		.dskWriteAckExt(dskWriteAckExt),
 
